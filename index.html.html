@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentación Total</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body { margin:0; font-family:Arial; background:black; color:white; text-align:center;}
+#app { max-width:400px; margin:auto; padding:20px;}
+button { width:100%; padding:12px; margin:10px 0; border:none; border-radius:10px; background:#ff4d6d; color:white;}
+.card { background:#222; padding:20px; border-radius:15px;}
+.stats { display:flex; justify-content:space-around; }
+</style>
+</head>
+
+<body>
+
+<div id="app">
+<h1>🔥 Tentación Total</h1>
+
+<div class="stats">
+<span>🔥 <span id="deseo">0</span></span>
+<span>❤️ <span id="amor">0</span></span>
+<span>🐍 <span id="toxicidad">0</span></span>
+<span>💸 <span id="dinero">100000</span></span>
+</div>
+
+<div class="card">
+<p id="texto">Bienvenida...</p>
+<div id="opciones"></div>
+</div>
+</div>
+
+<script>
+let deseo=0, amor=0, toxicidad=0, dinero=100000;
+
+function actualizar(){
+deseoTxt.innerText=deseo;
+amorTxt.innerText=amor;
+toxicidadTxt.innerText=toxicidad;
+dineroTxt.innerText=dinero;
+}
+
+let deseoTxt=document.getElementById("deseo");
+let amorTxt=document.getElementById("amor");
+let toxicidadTxt=document.getElementById("toxicidad");
+let dineroTxt=document.getElementById("dinero");
+
+function escena1(){
+texto.innerText="Llegás a la isla… todos te miran 🔥";
+opciones.innerHTML=`
+<button onclick="op1()">Mirar a Thiago</button>
+<button onclick="op2()">Mirar a Dante</button>
+<button onclick="op3()">Ignorar</button>
+`;
+}
+
+function op1(){
+deseo+=2;
+texto.innerText="Thiago sonríe… peligro.";
+actualizar(); escena2();
+}
+
+function op2(){
+amor+=1;
+texto.innerText="Dante te observa...";
+actualizar(); escena2();
+}
+
+function op3(){
+amor+=2;
+texto.innerText="Te hacés la buena.";
+actualizar(); escena2();
+}
+
+function escena2(){
+texto.innerText="Se te acerca en la pileta...";
+opciones.innerHTML=`
+<button onclick="a1()">Provocar</button>
+<button onclick="a2()">Alejarte</button>
+<button onclick="a3()">Besar</button>
+`;
+}
+
+function a1(){
+deseo+=3; dinero-=5000;
+texto.innerText="ALARMA -5000";
+actualizar(); final();
+}
+
+function a2(){
+amor+=2;
+texto.innerText="Te controlás.";
+actualizar(); final();
+}
+
+function a3(){
+deseo+=5; toxicidad+=2; dinero-=15000;
+texto.innerText="Se pudrió todo 🔥";
+actualizar(); final();
+}
+
+function final(){
+let f="";
+if(toxicidad>=5) f="Final: Caos 👑";
+else if(amor>=4) f="Final: Amor ❤️";
+else if(deseo>=6) f="Final: Tentación 🔥";
+else f="Final: Meh";
+
+opciones.innerHTML=`<button onclick="reiniciar()">Reiniciar</button>`;
+texto.innerText=f;
+}
+
+function reiniciar(){
+deseo=0; amor=0; toxicidad=0; dinero=100000;
+actualizar(); escena1();
+}
+
+let texto=document.getElementById("texto");
+let opciones=document.getElementById("opciones");
+
+escena1();
+</script>
+
+<script>
+if ('serviceWorker' in
